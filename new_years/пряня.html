@@ -418,13 +418,27 @@
     </div>
   </div>
 
-  <!-- ============================================================
+    <audio id="greet-audio" src="overlay/new_years/sounds/привет сладенький.mp3" preload="auto"></audio>
+
+<!-- ============================================================
        ЛОКАЛЬНАЯ АНИМАЦИЯ (клик + управление очередью)
        ============================================================ -->
   <script>
     (function () {
       const character  = document.getElementById('gingy-character');
       const greetLayer = document.getElementById('greet-layer');
+
+      const greetAudio = document.getElementById('greet-audio');
+
+      function playGreetSound() {
+        try {
+          greetAudio.currentTime = 0;
+          const p = greetAudio.play();
+          if (p && p.catch) p.catch(err => console.warn('Пряня: звук не запустился:', err));
+        } catch (e) {
+          console.warn('Пряня: ошибка звука:', e);
+        }
+      }
 
       const REPLAY_GAP = 140; // мс между повторами при спаме награды
 
@@ -435,6 +449,7 @@
         if (isGreeting) { queued = true; return; }
         isGreeting = true;
         character.classList.add('greeting');
+        playGreetSound();
       }
 
       greetLayer.addEventListener('animationend', (e) => {
